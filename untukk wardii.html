@@ -1,0 +1,381 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Wardi ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#fff0f5,#ffe4ec,#fff);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.title{
+    font-size:3rem;
+    text-align:center;
+    color:#ff4f8b;
+    margin-bottom:15px;
+    animation:float 3s infinite ease-in-out;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.gifts{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gift{
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.gift:hover{
+    transform:translateY(-10px) scale(1.05);
+}
+
+.gift span{
+    font-size:80px;
+}
+
+.gift h3{
+    margin-top:10px;
+    color:#ff4f8b;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:30px;
+    animation:fade .8s ease;
+}
+
+.back{
+    position:fixed;
+    top:20px;
+    left:20px;
+    border:none;
+    background:#ff4f8b;
+    color:white;
+    padding:12px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    z-index:999;
+}
+
+.letter-card{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    line-height:2;
+}
+
+.letter-card h1{
+    text-align:center;
+    color:#ff4f8b;
+    margin-bottom:25px;
+}
+
+.letter-card p{
+    color:#444;
+    font-size:18px;
+}
+
+.heart{
+    text-align:center;
+    font-size:35px;
+    margin-top:20px;
+    color:#ff4f8b;
+}
+
+.gallery-title{
+    text-align:center;
+    color:#ff4f8b;
+    margin-bottom:40px;
+    font-size:2.5rem;
+}
+
+.heart-gallery{
+    width:100%;
+    max-width:950px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+}
+
+.photo{
+    aspect-ratio:1/1;
+    overflow:hidden;
+    border-radius:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.photo:hover img{
+    transform:scale(1.08);
+}
+
+/* BENTUK LOVE */
+
+.p1{grid-column:2;grid-row:1;}
+.p2{grid-column:4;grid-row:1;}
+
+.p3{grid-column:1;grid-row:2;}
+.p4{grid-column:2/4;grid-row:2;}
+.p5{grid-column:4/6;grid-row:2;}
+
+.p6{grid-column:2;grid-row:3;}
+.p7{grid-column:4;grid-row:3;}
+
+.bottom{
+    grid-column:3;
+    grid-row:4;
+}
+
+.bottom img{
+    aspect-ratio:1/1;
+}
+
+.floating-heart{
+    position:fixed;
+    font-size:20px;
+    animation:up 8s linear infinite;
+    opacity:.5;
+    pointer-events:none;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+@keyframes up{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:.6;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+.title{
+font-size:2rem;
+}
+
+.gift{
+width:180px;
+height:180px;
+}
+
+.heart-gallery{
+gap:8px;
+}
+
+.letter-card{
+padding:25px;
+}
+
+.letter-card p{
+font-size:16px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="shape.mp3" type="audio/mpeg">
+</audio>
+
+<div id="home" class="container">
+
+<h1 class="title">🎂 Happy Birthday Wardi ❤️</h1>
+<p class="subtitle">Pilih salah satu hadiah spesial dari Fany ✨</p>
+
+<div class="gifts">
+
+<div class="gift" onclick="openLetter()">
+<span>💌</span>
+<h3>Surat</h3>
+</div>
+
+<div class="gift" onclick="openGallery()">
+<span>🎁</span>
+<h3>Kenangan</h3>
+</div>
+
+</div>
+
+</div>
+
+<div id="letterPage" class="page">
+
+<button class="back" onclick="goHome()">⬅ Kembali</button>
+
+<div class="letter-card">
+
+<h1>HAPPY BIRTHDAY WARDI</h1>
+
+<p>
+toda 19 tahun mi wardi, semoga di umur wardi yang baru semakin dewasa pikirannya wardi.
+
+Pesannya fany, harus wardi jaga kesehatan tanpa di ingatkan, jaga makannya, jangan keseringan begadang, kalau kerja jangan kecapean, nd boleh wardi merasa nd berguna, harus wardi selalu kuat.
+
+Harapannya fany semangat terus wardi, bagus bagus kuliahnya supaya bisa wardi buktikan ke orang kalau bisa wardi sukses, harus wardi berpikiran dewasa yang baik, jangan salah pergaulan, jangan sampe merokok wardi, atau berkelahi, atau pergi tawuran, tidak boleh ituuu.
+
+Suatu saat nanti mauka lihat wardi di versi terbaiknya wardi.
+
+Kalau cape wardi jalani hidup harus wardi ingat kalau ada orang yang mau lihat wardi sukses, jangan mi pikir orang yang remehkan wardi.
+
+HARUS WARDI BAHAGIA, SELALU SEMANGAT.
+
+Jangan lupa ibadahh yaa.
+
+Sekali lagi happy birthday wardii 🤍🤍
+</p>
+
+<div class="heart">❤️</div>
+
+</div>
+
+</div>
+
+<div id="galleryPage" class="page">
+
+<button class="back" onclick="goHome()">⬅ Kembali</button>
+
+<h1 class="gallery-title">Our Memories ❤️</h1>
+
+<div class="heart-gallery">
+
+<div class="photo p1"><img src="foto1.jpg.jpeg"></div>
+<div class="photo p2"><img src="foto2.jpg.jpeg"></div>
+
+<div class="photo p3"><img src="foto3.jpg.jpeg"></div>
+<div class="photo p4"><img src="foto4.jpg.jpeg"></div>
+<div class="photo p5"><img src="foto5.jpg.jpeg"></div>
+
+<div class="photo p6"><img src="foto6.jpg.jpeg"></div>
+<div class="photo p7"><img src="foto7.jpg.jpeg"></div>
+
+<div class="photo bottom"><img src="foto8.jpg.jpeg"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const music=document.getElementById("music");
+
+function playMusic(){
+music.play().catch(()=>{});
+}
+
+function openLetter(){
+document.getElementById("home").style.display="none";
+document.getElementById("letterPage").style.display="block";
+playMusic();
+}
+
+function openGallery(){
+document.getElementById("home").style.display="none";
+document.getElementById("galleryPage").style.display="block";
+playMusic();
+}
+
+function goHome(){
+document.getElementById("home").style.display="flex";
+document.getElementById("letterPage").style.display="none";
+document.getElementById("galleryPage").style.display="none";
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("floating-heart");
+
+heart.innerHTML="🤍🤍";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*30)+"px";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
